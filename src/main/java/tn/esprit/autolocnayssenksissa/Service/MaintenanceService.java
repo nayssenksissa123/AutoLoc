@@ -4,6 +4,8 @@ import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 import tn.esprit.autolocnayssenksissa.Repository.MaintenanceRepository;
 import tn.esprit.autolocnayssenksissa.domain.Maintenance;
+
+import java.time.LocalDate;
 import java.util.List;
 
 @Service
@@ -18,22 +20,12 @@ public class MaintenanceService implements IMaintenanceService {
     }
 
     @Override
-    public void supprimerMaintenance(long id) {
-        maintenanceRepo.deleteById(id);
-    }
-
-    @Override
-    public Maintenance recupererMaintenance(long id) {
-        return maintenanceRepo.findById(id).orElse(null);
-    }
-
-    @Override
     public List<Maintenance> recupererMaintenances() {
         return maintenanceRepo.findAll();
     }
 
     @Override
-    public Maintenance updateMaintenance(Maintenance m) {
-        return maintenanceRepo.save(m);
+    public List<Maintenance> rechercherFinAvant(LocalDate date) {
+        return maintenanceRepo.findByDateFinBefore(date);
     }
 }

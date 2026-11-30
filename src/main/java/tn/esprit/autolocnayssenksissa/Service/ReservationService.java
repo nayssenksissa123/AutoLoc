@@ -4,6 +4,8 @@ import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 import tn.esprit.autolocnayssenksissa.Repository.ReservationRepository;
 import tn.esprit.autolocnayssenksissa.domain.Reservation;
+
+import java.time.LocalDate;
 import java.util.List;
 
 @Service
@@ -18,22 +20,17 @@ public class ReservationService implements IReservationService {
     }
 
     @Override
-    public void supprimerReservation(long id) {
-        reservationRepo.deleteById(id);
-    }
-
-    @Override
-    public Reservation recupererReservation(long id) {
-        return reservationRepo.findById(id).orElse(null);
-    }
-
-    @Override
     public List<Reservation> recupererReservations() {
         return reservationRepo.findAll();
     }
 
     @Override
-    public Reservation updateReservation(Reservation r) {
-        return reservationRepo.save(r);
+    public List<Reservation> rechercherDebutApres(LocalDate date) {
+        return reservationRepo.findByDateDebutAfter(date);
+    }
+
+    @Override
+    public List<Reservation> rechercherDebutEntre(LocalDate debut, LocalDate fin) {
+        return reservationRepo.findByDateDebutBetween(debut, fin);
     }
 }

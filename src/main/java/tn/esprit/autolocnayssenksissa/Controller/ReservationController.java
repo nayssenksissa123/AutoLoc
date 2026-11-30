@@ -1,69 +1,48 @@
 package tn.esprit.autolocnayssenksissa.Controller;
 
 import io.swagger.v3.oas.annotations.Operation;
-import io.swagger.v3.oas.annotations.media.Content;
-import io.swagger.v3.oas.annotations.responses.ApiResponse;
-import io.swagger.v3.oas.annotations.responses.ApiResponses;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import lombok.AllArgsConstructor;
-import org.springframework.http.HttpStatus;
+import org.springframework.format.annotation.DateTimeFormat;
 import org.springframework.web.bind.annotation.*;
 import tn.esprit.autolocnayssenksissa.Service.IReservationService;
 import tn.esprit.autolocnayssenksissa.domain.Reservation;
 
+import java.time.LocalDate;
 import java.util.List;
 
 @RestController
 @AllArgsConstructor
 @RequestMapping("/reservation")
-@Tag(name = "Réservations", description = "CRUD des réservations")
+@Tag(name = "Réservations")
 public class ReservationController {
 
-    IReservationService reservationService;
-
-    @Operation(summary = "Lister toutes les réservations")
-    @ApiResponse(responseCode = "200", description = "Liste retournée")
-    @GetMapping()
-    public List<Reservation> getReservations() {
-        return reservationService.recupererReservations();
-    }
-
-    @Operation(summary = "Récupérer une réservation par id")
-    @ApiResponses({
-            @ApiResponse(responseCode = "200", description = "Réservation trouvée"),
-            @ApiResponse(responseCode = "404", description = "Réservation introuvable", content = @Content)
-    })
-    @GetMapping("/{reservation-id}")
-    public Reservation retrieveReservation(@PathVariable("reservation-id") Long reservationId) {
-        return reservationService.recupererReservation(reservationId);
-    }
+    private final IReservationService reservationService;
 
     @Operation(summary = "Ajouter une réservation")
-    @ApiResponses({
-            @ApiResponse(responseCode = "201", description = "Réservation créée"),
-            @ApiResponse(responseCode = "400", description = "Requête invalide", content = @Content)
-    })
-    @ResponseStatus(HttpStatus.CREATED)
-    @PostMapping()
-    public Reservation addReservation(@RequestBody Reservation reservation) {
+    @PostMapping
+    public Reservation ajouter(@RequestBody Reservation reservation) {
         return reservationService.ajouter(reservation);
     }
 
-    @Operation(summary = "Supprimer une réservation")
-    @ApiResponse(responseCode = "204", description = "Réservation supprimée")
-    @ResponseStatus(HttpStatus.NO_CONTENT)
-    @DeleteMapping("/{reservation-id}")
-    public void removeReservation(@PathVariable("reservation-id") Long reservationId) {
-        reservationService.supprimerReservation(reservationId);
+    @Operation(summary = "Récupérer toutes les réservations")
+    @GetMapping
+    public List<Reservation> getAll() {
+        return reservationService.recupererReservations();
     }
 
-    @Operation(summary = "Modifier une réservation")
-    @ApiResponses({
-            @ApiResponse(responseCode = "200", description = "Réservation modifiée"),
-            @ApiResponse(responseCode = "400", description = "Requête invalide", content = @Content)
-    })
-    @PutMapping()
-    public Reservation modifyReservation(@RequestBody Reservation reservation) {
-        return reservationService.updateReservation(reservation);
+    @Operation(summary = "Réservations dont la date de début est après une date")
+    @GetMapping("/debut-apres")
+    public List<Reservation> getDebutApres(
+            @RequestParam @DateTimeFormat(iso = DateTimeFormat.ISO.DATE) LocalDate date) {
+        return reservationService.rechercherDebutApres(date);
+    }
+
+    @Operation(summary = "Réservations dont la date de début est entre deux dates")
+    @GetMapping("/debut-entre")
+    public List<Reservation> getDebutEntre(
+            @RequestParam @DateTimeFormat(iso = DateTimeFormat.ISO.DATE) LocalDate debut,
+            @RequestParam @DateTimeFormat(iso = DateTimeFormat.ISO.DATE) LocalDate fin) {
+        return reservationService.rechercherDebutEntre(debut, fin);
     }
 }
