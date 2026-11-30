@@ -12,6 +12,7 @@ import tn.esprit.autolocnayssenksissa.domain.CategorieVehicule;
 import tn.esprit.autolocnayssenksissa.domain.StatutVehicule;
 import tn.esprit.autolocnayssenksissa.domain.Vehicule;
 
+import java.math.BigDecimal;
 import java.util.List;
 
 @RestController
@@ -92,5 +93,23 @@ public class VehiculeController {
     @GetMapping("/modele-commence")
     public List<Vehicule> getByModeleCommencantPar(@RequestParam String debut) {
         return vehiculeService.rechercherModeleCommencantPar(debut);
+    }
+
+    @Operation(summary = "Rechercher les véhicules dont le tarif est supérieur à une valeur")
+    @GetMapping("/tarif-superieur")
+    public List<Vehicule> getByTarifSuperieurA(@RequestParam BigDecimal tarif) {
+        return vehiculeService.rechercherTarifSuperieurA(tarif);
+    }
+
+    @Operation(summary = "Rechercher les véhicules dont le tarif est inférieur à une valeur")
+    @GetMapping("/tarif-inferieur")
+    public List<Vehicule> getByTarifInferieurA(@RequestParam BigDecimal tarif) {
+        return vehiculeService.rechercherTarifInferieurA(tarif);
+    }
+
+    @Operation(summary = "Rechercher les véhicules dont le tarif est supérieur ou égal à une valeur")
+    @GetMapping("/tarif-superieur-egal")
+    public List<Vehicule> getByTarifSuperieurOuEgalA(@RequestParam BigDecimal tarif) {
+        return vehiculeService.rechercherTarifSuperieurOuEgalA(tarif);
     }
 }

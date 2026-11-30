@@ -7,6 +7,7 @@ import tn.esprit.autolocnayssenksissa.domain.CategorieVehicule;
 import tn.esprit.autolocnayssenksissa.domain.StatutVehicule;
 import tn.esprit.autolocnayssenksissa.domain.Vehicule;
 
+import java.math.BigDecimal;
 import java.util.List;
 
 @Service
@@ -65,5 +66,20 @@ public class VehiculeService implements IVehiculeService {
     @Override
     public List<Vehicule> rechercherModeleCommencantPar(String debut) {
         return vehiculeRepo.findByModeleStartingWith(debut);
+    }
+
+    @Override
+    public List<Vehicule> rechercherTarifSuperieurA(BigDecimal tarif) {
+        return vehiculeRepo.findByTarifJournalierGreaterThan(tarif);
+    }
+
+    @Override
+    public List<Vehicule> rechercherTarifInferieurA(BigDecimal tarif) {
+        return vehiculeRepo.findByTarifJournalierLessThan(tarif);
+    }
+
+    @Override
+    public List<Vehicule> rechercherTarifSuperieurOuEgalA(BigDecimal tarif) {
+        return vehiculeRepo.findByTarifJournalierGreaterThanEqual(tarif);
     }
 }

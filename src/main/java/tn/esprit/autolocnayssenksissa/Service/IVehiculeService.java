@@ -4,6 +4,7 @@ import tn.esprit.autolocnayssenksissa.domain.CategorieVehicule;
 import tn.esprit.autolocnayssenksissa.domain.StatutVehicule;
 import tn.esprit.autolocnayssenksissa.domain.Vehicule;
 
+import java.math.BigDecimal;
 import java.util.List;
 
 public interface IVehiculeService {
@@ -29,4 +30,10 @@ public interface IVehiculeService {
     List<Vehicule> rechercherMarqueContenant(String texte);
 
     List<Vehicule> rechercherModeleCommencantPar(String debut);
+
+    List<Vehicule> rechercherTarifSuperieurA(BigDecimal tarif);
+
+    List<Vehicule> rechercherTarifInferieurA(BigDecimal tarif);
+
+    List<Vehicule> rechercherTarifSuperieurOuEgalA(BigDecimal tarif);
 }
