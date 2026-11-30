@@ -3,7 +3,6 @@ package tn.esprit.autolocnayssenksissa.Controller;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.media.Content;
 import io.swagger.v3.oas.annotations.responses.ApiResponse;
-import io.swagger.v3.oas.annotations.responses.ApiResponses;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import lombok.AllArgsConstructor;
 import org.springframework.http.HttpStatus;
@@ -29,20 +28,16 @@ public class ClientController {
     }
 
     @Operation(summary = "Récupérer un client par id")
-    @ApiResponses({
-            @ApiResponse(responseCode = "200", description = "Client trouvé"),
-            @ApiResponse(responseCode = "404", description = "Client introuvable", content = @Content)
-    })
+    @ApiResponse(responseCode = "200", description = "Client trouvé")
+    @ApiResponse(responseCode = "404", description = "Client introuvable", content = @Content)
     @GetMapping("/{client-id}")
     public Client retrieveClient(@PathVariable("client-id") Long clientId) {
         return clientService.recupererClient(clientId);
     }
 
     @Operation(summary = "Ajouter un client")
-    @ApiResponses({
-            @ApiResponse(responseCode = "201", description = "Client créé"),
-            @ApiResponse(responseCode = "400", description = "Requête invalide", content = @Content)
-    })
+    @ApiResponse(responseCode = "201", description = "Client créé")
+    @ApiResponse(responseCode = "400", description = "Requête invalide", content = @Content)
     @ResponseStatus(HttpStatus.CREATED)
     @PostMapping()
     public Client addClient(@RequestBody Client client) {
@@ -58,10 +53,8 @@ public class ClientController {
     }
 
     @Operation(summary = "Modifier un client")
-    @ApiResponses({
-            @ApiResponse(responseCode = "200", description = "Client modifié"),
-            @ApiResponse(responseCode = "400", description = "Requête invalide", content = @Content)
-    })
+    @ApiResponse(responseCode = "200", description = "Client modifié")
+    @ApiResponse(responseCode = "400", description = "Requête invalide", content = @Content)
     @PutMapping()
     public Client modifyClient(@RequestBody Client client) {
         return clientService.updateClient(client);

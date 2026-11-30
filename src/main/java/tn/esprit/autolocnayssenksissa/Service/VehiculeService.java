@@ -3,7 +3,10 @@ package tn.esprit.autolocnayssenksissa.Service;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 import tn.esprit.autolocnayssenksissa.Repository.VehiculeRepository;
+import tn.esprit.autolocnayssenksissa.domain.CategorieVehicule;
+import tn.esprit.autolocnayssenksissa.domain.StatutVehicule;
 import tn.esprit.autolocnayssenksissa.domain.Vehicule;
+
 import java.util.List;
 
 @Service
@@ -35,5 +38,22 @@ public class VehiculeService implements IVehiculeService {
     @Override
     public Vehicule updateVehicule(Vehicule v) {
         return vehiculeRepo.save(v);
+    }
+
+    // ===== Atelier Keywords =====
+
+    @Override
+    public List<Vehicule> rechercherParMarque(String marque) {
+        return vehiculeRepo.findByMarque(marque);
+    }
+
+    @Override
+    public List<Vehicule> rechercherParCategorie(CategorieVehicule categorie) {
+        return vehiculeRepo.findByCategorie(categorie);
+    }
+
+    @Override
+    public List<Vehicule> rechercherParStatut(StatutVehicule statut) {
+        return vehiculeRepo.findByStatut(statut);
     }
 }

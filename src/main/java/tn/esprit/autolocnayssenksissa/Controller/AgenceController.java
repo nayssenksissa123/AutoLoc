@@ -3,7 +3,6 @@ package tn.esprit.autolocnayssenksissa.Controller;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.media.Content;
 import io.swagger.v3.oas.annotations.responses.ApiResponse;
-import io.swagger.v3.oas.annotations.responses.ApiResponses;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import lombok.AllArgsConstructor;
 import org.springframework.http.HttpStatus;
@@ -29,20 +28,16 @@ public class AgenceController {
     }
 
     @Operation(summary = "Récupérer une agence par id")
-    @ApiResponses({
-            @ApiResponse(responseCode = "200", description = "Agence trouvée"),
-            @ApiResponse(responseCode = "404", description = "Agence introuvable", content = @Content)
-    })
+    @ApiResponse(responseCode = "200", description = "Agence trouvée")
+    @ApiResponse(responseCode = "404", description = "Agence introuvable", content = @Content)
     @GetMapping("/{agence-id}")
     public Agence retrieveAgence(@PathVariable("agence-id") long agenceId) {
         return agenceService.recupererAgence(agenceId);
     }
 
     @Operation(summary = "Ajouter une agence")
-    @ApiResponses({
-            @ApiResponse(responseCode = "201", description = "Agence créée"),
-            @ApiResponse(responseCode = "400", description = "Requête invalide", content = @Content)
-    })
+    @ApiResponse(responseCode = "201", description = "Agence créée")
+    @ApiResponse(responseCode = "400", description = "Requête invalide", content = @Content)
     @ResponseStatus(HttpStatus.CREATED)
     @PostMapping()
     public Agence addAgence(@RequestBody Agence agence) {
@@ -58,12 +53,18 @@ public class AgenceController {
     }
 
     @Operation(summary = "Modifier une agence")
-    @ApiResponses({
-            @ApiResponse(responseCode = "200", description = "Agence modifiée"),
-            @ApiResponse(responseCode = "400", description = "Requête invalide", content = @Content)
-    })
+    @ApiResponse(responseCode = "200", description = "Agence modifiée")
+    @ApiResponse(responseCode = "400", description = "Requête invalide", content = @Content)
     @PutMapping()
     public Agence modifyAgence(@RequestBody Agence agence) {
         return agenceService.updateAgence(agence);
+    }
+
+    // ===== Atelier Keywords =====
+
+    @Operation(summary = "Rechercher les agences par ville")
+    @GetMapping("/ville")
+    public List<Agence> getByVille(@RequestParam String ville) {
+        return agenceService.rechercherParVille(ville);
     }
 }

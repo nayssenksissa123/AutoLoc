@@ -36,4 +36,11 @@ public class AgenceService implements IAgenceService {
     public Agence updateAgence(Agence a) {
         return agenceRepo.save(a);
     }
+
+    // ===== Atelier Keywords =====
+
+    @Override
+    public List<Agence> rechercherParVille(String ville) {
+        return agenceRepo.findByVille(ville);
+    }
 }

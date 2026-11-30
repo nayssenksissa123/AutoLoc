@@ -1,12 +1,28 @@
 package tn.esprit.autolocnayssenksissa.Service;
 
+import tn.esprit.autolocnayssenksissa.domain.CategorieVehicule;
+import tn.esprit.autolocnayssenksissa.domain.StatutVehicule;
 import tn.esprit.autolocnayssenksissa.domain.Vehicule;
+
 import java.util.List;
 
 public interface IVehiculeService {
+
     Vehicule ajouter(Vehicule vehicule);
+
     void supprimerVehicule(long id);
+
     Vehicule recupererVehicule(long id);
+
     List<Vehicule> recupererVehicules();
+
     Vehicule updateVehicule(Vehicule v);
+
+    // ===== Atelier Keywords =====
+
+    List<Vehicule> rechercherParMarque(String marque);
+
+    List<Vehicule> rechercherParCategorie(CategorieVehicule categorie);
+
+    List<Vehicule> rechercherParStatut(StatutVehicule statut);
 }
