@@ -81,4 +81,16 @@ public class VehiculeController {
     public List<Vehicule> getByStatut(@RequestParam StatutVehicule statut) {
         return vehiculeService.rechercherParStatut(statut);
     }
+
+    @Operation(summary = "Rechercher les véhicules dont la marque contient une chaîne")
+    @GetMapping("/marque-contient")
+    public List<Vehicule> getByMarqueContenant(@RequestParam String texte) {
+        return vehiculeService.rechercherMarqueContenant(texte);
+    }
+
+    @Operation(summary = "Rechercher les véhicules dont le modèle commence par une chaîne")
+    @GetMapping("/modele-commence")
+    public List<Vehicule> getByModeleCommencantPar(@RequestParam String debut) {
+        return vehiculeService.rechercherModeleCommencantPar(debut);
+    }
 }

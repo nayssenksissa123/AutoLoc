@@ -56,4 +56,14 @@ public class VehiculeService implements IVehiculeService {
     public List<Vehicule> rechercherParStatut(StatutVehicule statut) {
         return vehiculeRepo.findByStatut(statut);
     }
+
+    @Override
+    public List<Vehicule> rechercherMarqueContenant(String texte) {
+        return vehiculeRepo.findByMarqueContaining(texte);
+    }
+
+    @Override
+    public List<Vehicule> rechercherModeleCommencantPar(String debut) {
+        return vehiculeRepo.findByModeleStartingWith(debut);
+    }
 }

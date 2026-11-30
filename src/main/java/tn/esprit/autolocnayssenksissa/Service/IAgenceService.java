@@ -19,4 +19,6 @@ public interface IAgenceService {
     // ===== Atelier Keywords =====
 
     List<Agence> rechercherParVille(String ville);
+
+    List<Agence> rechercherAdresseSeTerminantPar(String fin);
 }

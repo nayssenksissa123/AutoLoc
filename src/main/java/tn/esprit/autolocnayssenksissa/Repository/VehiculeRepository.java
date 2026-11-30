@@ -17,6 +17,12 @@ public interface VehiculeRepository extends JpaRepository<Vehicule, Long> {
     // Scénario 2 : véhicules d'une catégorie donnée
     List<Vehicule> findByCategorie(CategorieVehicule categorie);
 
-    // Scénario 3 : véhicules ayant un statut donné (ex. DISPONIBLE)
+    // Scénario 3 : véhicules ayant un statut donné
     List<Vehicule> findByStatut(StatutVehicule statut);
+
+    // Scénario 5 : marque qui contient une chaîne
+    List<Vehicule> findByMarqueContaining(String texte);
+
+    // Scénario 6 : modèle qui commence par une chaîne
+    List<Vehicule> findByModeleStartingWith(String debut);
 }

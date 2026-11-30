@@ -25,4 +25,8 @@ public interface IVehiculeService {
     List<Vehicule> rechercherParCategorie(CategorieVehicule categorie);
 
     List<Vehicule> rechercherParStatut(StatutVehicule statut);
+
+    List<Vehicule> rechercherMarqueContenant(String texte);
+
+    List<Vehicule> rechercherModeleCommencantPar(String debut);
 }

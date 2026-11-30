@@ -67,4 +67,10 @@ public class AgenceController {
     public List<Agence> getByVille(@RequestParam String ville) {
         return agenceService.rechercherParVille(ville);
     }
+
+    @Operation(summary = "Rechercher les agences dont l'adresse se termine par une chaîne")
+    @GetMapping("/adresse-se-termine")
+    public List<Agence> getByAdresseSeTerminantPar(@RequestParam String fin) {
+        return agenceService.rechercherAdresseSeTerminantPar(fin);
+    }
 }

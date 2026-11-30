@@ -4,6 +4,7 @@ import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 import tn.esprit.autolocnayssenksissa.Repository.AgenceRepository;
 import tn.esprit.autolocnayssenksissa.domain.Agence;
+
 import java.util.List;
 
 @Service
@@ -42,5 +43,10 @@ public class AgenceService implements IAgenceService {
     @Override
     public List<Agence> rechercherParVille(String ville) {
         return agenceRepo.findByVille(ville);
+    }
+
+    @Override
+    public List<Agence> rechercherAdresseSeTerminantPar(String fin) {
+        return agenceRepo.findByAdresseEndingWith(fin);
     }
 }
