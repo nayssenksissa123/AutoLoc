@@ -44,4 +44,10 @@ public interface IVehiculeService {
     List<Vehicule> rechercherParCategorieOuCategorie(CategorieVehicule categorie1, CategorieVehicule categorie2);
 
     List<Vehicule> rechercherParMarqueEtTarifInferieur(String marque, BigDecimal tarif);
+
+    // ===== Partie 6 : tri =====
+
+    List<Vehicule> rechercherParStatutTriesParTarifCroissant(StatutVehicule statut);
+
+    List<Vehicule> recupererTousTriesParTarifDecroissant();
 }

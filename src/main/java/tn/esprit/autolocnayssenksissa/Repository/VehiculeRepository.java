@@ -44,4 +44,10 @@ public interface VehiculeRepository extends JpaRepository<Vehicule, Long> {
 
     // Scénario 13 : marque ET tarif inférieur à une valeur
     List<Vehicule> findByMarqueAndTarifJournalierLessThan(String marque, BigDecimal tarif);
+
+    // Scénario 17 : véhicules d'un statut, triés par tarif croissant
+    List<Vehicule> findByStatutOrderByTarifJournalierAsc(StatutVehicule statut);
+
+    // Scénario 18 : tous les véhicules, triés par tarif décroissant
+    List<Vehicule> findAllByOrderByTarifJournalierDesc();
 }

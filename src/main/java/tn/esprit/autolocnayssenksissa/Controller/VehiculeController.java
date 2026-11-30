@@ -124,4 +124,18 @@ public class VehiculeController {
                                                       @RequestParam BigDecimal tarif) {
         return vehiculeService.rechercherParMarqueEtTarifInferieur(marque, tarif);
     }
+
+    // ---------- Partie 6 : tri ----------
+
+    @Operation(summary = "Véhicules d'un statut, triés par tarif croissant")
+    @GetMapping("/statut-tri-tarif-croissant")
+    public List<Vehicule> getByStatutTrieParTarifCroissant(@RequestParam StatutVehicule statut) {
+        return vehiculeService.rechercherParStatutTriesParTarifCroissant(statut);
+    }
+
+    @Operation(summary = "Tous les véhicules, triés par tarif décroissant")
+    @GetMapping("/tri-tarif-decroissant")
+    public List<Vehicule> getAllTriesParTarifDecroissant() {
+        return vehiculeService.recupererTousTriesParTarifDecroissant();
+    }
 }

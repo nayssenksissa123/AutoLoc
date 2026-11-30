@@ -101,4 +101,16 @@ public class VehiculeService implements IVehiculeService {
     public List<Vehicule> rechercherParMarqueEtTarifInferieur(String marque, BigDecimal tarif) {
         return vehiculeRepo.findByMarqueAndTarifJournalierLessThan(marque, tarif);
     }
+
+    // ---------- Partie 6 : tri ----------
+
+    @Override
+    public List<Vehicule> rechercherParStatutTriesParTarifCroissant(StatutVehicule statut) {
+        return vehiculeRepo.findByStatutOrderByTarifJournalierAsc(statut);
+    }
+
+    @Override
+    public List<Vehicule> recupererTousTriesParTarifDecroissant() {
+        return vehiculeRepo.findAllByOrderByTarifJournalierDesc();
+    }
 }
