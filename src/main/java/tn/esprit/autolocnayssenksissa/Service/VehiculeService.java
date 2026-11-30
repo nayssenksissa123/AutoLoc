@@ -16,6 +16,8 @@ public class VehiculeService implements IVehiculeService {
 
     private final VehiculeRepository vehiculeRepo;
 
+    // ---------- CRUD ----------
+
     @Override
     public Vehicule ajouter(Vehicule vehicule) {
         return vehiculeRepo.save(vehicule);
@@ -41,7 +43,7 @@ public class VehiculeService implements IVehiculeService {
         return vehiculeRepo.save(v);
     }
 
-    // ===== Atelier Keywords =====
+    // ---------- Atelier Keywords ----------
 
     @Override
     public List<Vehicule> rechercherParMarque(String marque) {
@@ -81,5 +83,22 @@ public class VehiculeService implements IVehiculeService {
     @Override
     public List<Vehicule> rechercherTarifSuperieurOuEgalA(BigDecimal tarif) {
         return vehiculeRepo.findByTarifJournalierGreaterThanEqual(tarif);
+    }
+
+    // ---------- Partie 4 : And / Or ----------
+
+    @Override
+    public List<Vehicule> rechercherParMarqueEtStatut(String marque, StatutVehicule statut) {
+        return vehiculeRepo.findByMarqueAndStatut(marque, statut);
+    }
+
+    @Override
+    public List<Vehicule> rechercherParCategorieOuCategorie(CategorieVehicule categorie1, CategorieVehicule categorie2) {
+        return vehiculeRepo.findByCategorieOrCategorie(categorie1, categorie2);
+    }
+
+    @Override
+    public List<Vehicule> rechercherParMarqueEtTarifInferieur(String marque, BigDecimal tarif) {
+        return vehiculeRepo.findByMarqueAndTarifJournalierLessThan(marque, tarif);
     }
 }

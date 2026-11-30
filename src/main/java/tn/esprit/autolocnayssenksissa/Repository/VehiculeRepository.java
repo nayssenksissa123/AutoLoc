@@ -35,4 +35,13 @@ public interface VehiculeRepository extends JpaRepository<Vehicule, Long> {
 
     // Scénario 10 : tarif supérieur ou égal
     List<Vehicule> findByTarifJournalierGreaterThanEqual(BigDecimal tarif);
+
+    // Scénario 11 : marque ET statut
+    List<Vehicule> findByMarqueAndStatut(String marque, StatutVehicule statut);
+
+    // Scénario 12 : catégorie 1 OU catégorie 2
+    List<Vehicule> findByCategorieOrCategorie(CategorieVehicule categorie1, CategorieVehicule categorie2);
+
+    // Scénario 13 : marque ET tarif inférieur à une valeur
+    List<Vehicule> findByMarqueAndTarifJournalierLessThan(String marque, BigDecimal tarif);
 }

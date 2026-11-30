@@ -36,4 +36,12 @@ public interface IVehiculeService {
     List<Vehicule> rechercherTarifInferieurA(BigDecimal tarif);
 
     List<Vehicule> rechercherTarifSuperieurOuEgalA(BigDecimal tarif);
+
+    // ===== Partie 4 : And / Or =====
+
+    List<Vehicule> rechercherParMarqueEtStatut(String marque, StatutVehicule statut);
+
+    List<Vehicule> rechercherParCategorieOuCategorie(CategorieVehicule categorie1, CategorieVehicule categorie2);
+
+    List<Vehicule> rechercherParMarqueEtTarifInferieur(String marque, BigDecimal tarif);
 }
