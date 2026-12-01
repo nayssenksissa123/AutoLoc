@@ -1,5 +1,6 @@
 package tn.esprit.autolocnayssenksissa.domain;
 
+import com.fasterxml.jackson.annotation.JsonIgnore;
 import jakarta.persistence.*;
 import lombok.*;
 
@@ -26,12 +27,14 @@ public class Agence {
     private String telephone;
 
     // Une agence peut posséder plusieurs véhicules
+    @JsonIgnore
     @Builder.Default
     @OneToMany(mappedBy = "agence", fetch = FetchType.LAZY)
     @ToString.Exclude
     private List<Vehicule> vehicules = new ArrayList<>();
 
     // Une agence peut avoir plusieurs employés
+    @JsonIgnore
     @Builder.Default
     @OneToMany(mappedBy = "agence", fetch = FetchType.LAZY)
     @ToString.Exclude

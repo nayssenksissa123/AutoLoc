@@ -1,6 +1,8 @@
 package tn.esprit.autolocnayssenksissa.Repository;
 
 import org.springframework.data.jpa.repository.JpaRepository;
+import org.springframework.data.jpa.repository.Query;
+import org.springframework.data.repository.query.Param;
 import org.springframework.stereotype.Repository;
 import tn.esprit.autolocnayssenksissa.domain.CategorieVehicule;
 import tn.esprit.autolocnayssenksissa.domain.StatutVehicule;
@@ -50,4 +52,10 @@ public interface VehiculeRepository extends JpaRepository<Vehicule, Long> {
 
     // Scénario 18 : tous les véhicules, triés par tarif décroissant
     List<Vehicule> findAllByOrderByTarifJournalierDesc();
+
+    // ===== Atelier JPQL =====
+
+    // JPQL 1 : véhicules d'une agence donnée
+    @Query("SELECT v FROM Vehicule v WHERE v.agence.idAgence = :idAgence")
+    List<Vehicule> getVehiculesByAgence(@Param("idAgence") Long idAgence);
 }

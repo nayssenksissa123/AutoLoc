@@ -50,4 +50,9 @@ public interface IVehiculeService {
     List<Vehicule> rechercherParStatutTriesParTarifCroissant(StatutVehicule statut);
 
     List<Vehicule> recupererTousTriesParTarifDecroissant();
+
+    // ===== Atelier JPQL =====
+
+    // JPQL 1 : véhicules d'une agence donnée
+    List<Vehicule> getVehiculesByAgence(Long idAgence);
 }

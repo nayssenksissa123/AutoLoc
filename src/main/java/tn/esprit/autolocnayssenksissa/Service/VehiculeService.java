@@ -113,4 +113,12 @@ public class VehiculeService implements IVehiculeService {
     public List<Vehicule> recupererTousTriesParTarifDecroissant() {
         return vehiculeRepo.findAllByOrderByTarifJournalierDesc();
     }
+
+    // ---------- Atelier JPQL ----------
+
+    // JPQL 1 : véhicules d'une agence donnée
+    @Override
+    public List<Vehicule> getVehiculesByAgence(Long idAgence) {
+        return vehiculeRepo.getVehiculesByAgence(idAgence);
+    }
 }
